@@ -1,8 +1,9 @@
 #import "authors.typ": authors
 
+#let title_text = "Experiment Design"
 
 #set document(
-  title: "Experiment Design",
+  title: title_text,
   author: authors.map(author => author.name),
   // description: "Short abstract shown in PDF viewers",
   // keywords: ("typst", "ebe"),
@@ -16,7 +17,7 @@
     #set text(9pt)
     #authors.map(a => a.name).join(" · ")
     #h(1fr)
-    Projektskizze
+    #title_text
   ],
   numbering: "1",
 )
@@ -48,3 +49,18 @@
     - Beschreiben Sie textuell und bebildert, wie Ihr Apparatur (bspw. 2 Varianten Ihres Prototyps) aussehen wird und präsentieren Sie anhand von Screenshots den aktuellen Stand Ihrer Implementierung.
   - Diese Aufgabe ist bereits Teil des finalen Projekts. Er wird daher nicht als Übung bewertet. Im Seminar am 11.12. ist Ihr Experiment Design jedoch Voraussetzung für die Seminaraufgabe.
 ]
+
+= Forschungsfrage
+Reduziert eine angepasste Version des reverse optical flow nach Vorbild der Vehicle Motion Cues die Cybersickness in VR.
+
+= Experiment
+
+Das Experiment ist als ein Within-subject-Experiment gestaltet, sodass probanten jeweils die Version mit den Motion Cues als auch die Version ohne nutzen. Dies hat den Vorteil, dass die Größe der Probantengruppe geringer sein kann was im Anbetracht des kurzen Experimentzeitraums und Resourcen von Vorteil ist.
+
+Um bei dem Within-subject Design eine Konfundierung des Lern- und Müdigkeitseffektes mit dem Effekt der Variable der Motion Cues zu verhindern, startet die erste Hälfte der Probanten mit den Motion Cues an und die andere Hälfte startet mit ihnen aus. Damit sollte sich der Effekt des Lernens und Müdigkeit ausbalancieren.
+
+
+= Unabhängige Variablen
+= Abhängigen Variablen
+= Messinstrumente
+
