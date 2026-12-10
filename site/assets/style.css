@@ -185,10 +185,10 @@
     gap: 1rem;
   }
 
-  /* card in secondary-container, with its text and icons in on-secondary-container: 12dp corners,
-     no shadow. The
-     whole card opens the document: the title's link covers it, and the download button sits above
-     that link. */
+  /* A document's card: 12dp corners and no shadow of its own. The first page sits on a backdrop
+     that is set back from the bar (lighter in the light theme, darker in the dark one, as lower
+     Material surfaces are), and slides under the bar in secondary-container. The whole card opens
+     the document: the title's link covers it, and the download button sits above that link. */
   .document-card {
     position: relative;
     display: grid;
@@ -196,7 +196,7 @@
     grid-template-rows: auto 1fr;
     overflow: hidden;
     border-radius: var(--corner-medium);
-    background: var(--secondary-container);
+    background: color-mix(in srgb, var(--secondary-container) 45%, var(--surface-container-lowest));
     color: var(--on-secondary-container);
     /* state layer over the whole card */
     &::after {
@@ -219,9 +219,15 @@
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
+    /* The page is paper: white in the dark theme too, with hard corners, 16dp from the card's top
+       and sides (so its left edge lines up with the title), and a slight shadow as if it lifted
+       off the backdrop. The bar comes after it, so it covers the shadow's lower edge. */
     & .thumbnail {
-      /* The page is paper: it stays white in the dark theme too. */
+      margin: 1rem 1rem 0;
       background: #ffffff;
+      box-shadow:
+        0 1px 0.125rem rgb(0 0 0 / 0.2),
+        0 0.125rem 0.5rem rgb(0 0 0 / 0.12);
       /* The upper third of an A4 page, whatever size the document's pages are, so all cards in a
          row line up. */
       & img {
@@ -233,6 +239,7 @@
       }
     }
     & .bar {
+      background: var(--secondary-container);
       display: flex;
       align-items: center;
       gap: 0.5rem;
