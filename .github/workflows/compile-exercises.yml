@@ -7,11 +7,13 @@ on:
     paths:
       - "exercise-*/**"
       - ".github/workflows/compile-exercises.yml"
+      - "site/**"
   # Compile pull requests to catch errors, but only deploy from main
   pull_request:
     paths:
       - "exercise-*/**"
       - ".github/workflows/compile-exercises.yml"
+      - "site/**"
 
 # Required for actions/deploy-pages@v4 to obtain an OIDC token
 permissions:
@@ -30,38 +32,44 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # Each exercise as a PDF, and its first page as a PNG for the site's thumbnail.
       - name: Run compile
         run: |
+          mkdir -p build
+          typst() {
+            docker run --rm --mount type=bind,src="$PWD",dst=/work --workdir /work ghcr.io/typst/typst:latest compile "$@"
+          }
+          compile() {
+            typst "$1" "build/$2.pdf"
+            typst --format png --pages 1 --ppi 150 "$1" "build/$2.png"
+          }
           for exercise in exercise-1 exercise-2 exercise-3; do
-            docker run --rm --mount type=bind,src="$PWD",dst=/work --workdir /work ghcr.io/typst/typst:latest compile "$exercise/$exercise.typ" "$exercise.pdf"
+            compile "$exercise/$exercise.typ" "$exercise"
           done
-          docker run --rm --mount type=bind,src="$PWD",dst=/work --workdir /work ghcr.io/typst/typst:latest compile exercise-4/experiment-design.typ exercise-4.pdf
+          compile exercise-4/experiment-design.typ exercise-4
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
-          path: |
-            exercise-1.pdf
-            exercise-2.pdf
-            exercise-3.pdf
-            exercise-4.pdf
+          path: build/*.pdf
 
-      - name: Prepare Pages artifact folder
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: site/package.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      # The overview with a card per document and the PDF.js viewer, see site/build.mjs.
+      - name: Build site
         run: |
-          mkdir -p dist
-          cp exercise-1.pdf exercise-2.pdf exercise-3.pdf exercise-4.pdf dist/
-          # optional: make it easier to browse by adding a simple index page
-          cat > dist/index.html <<'EOF'
-          <!doctype html>
-          <meta charset="utf-8" />
-          <title>Usability Engineering</title>
-          <ul>
-            <li><a href="exercise-1.pdf" download="exercise-1.pdf">exercise-1.pdf</a></li>
-            <li><a href="exercise-2.pdf" download="exercise-2.pdf">exercise-2.pdf</a></li>
-            <li><a href="exercise-3.pdf" download="exercise-3.pdf">exercise-3.pdf</a></li>
-            <li><a href="exercise-4.pdf" download="exercise-4.pdf">exercise-4.pdf</a></li>
-          </ul>
-          EOF
+          pnpm install --frozen-lockfile --dir site
+          node site/build.mjs --title "Usability Engineering" --out dist build/exercise-1.pdf build/exercise-2.pdf build/exercise-3.pdf build/exercise-4.pdf
 
       - name: Upload static files as artifact
         id: deployment
