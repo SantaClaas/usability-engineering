@@ -105,12 +105,14 @@ const icons = {
   back: '<svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15 2.5-15 8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480t-11.5 28.5T760-440z"/></svg>',
 };
 
+// `<meta name="text-scale">` lets the OS text size scale the page, which is sized in rem.
 const head = (title, root) => `<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
 <title>${escape(title)}</title>
 <link rel="preload" href="${root}assets/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/style.css">`;
@@ -126,18 +128,25 @@ for (const path of positionals) {
   console.log(`${file}: ${title}`);
 }
 
-// The thumbnail's <picture>, from a page `root` away from the site's top. `loading` is lazy on the
-// overview and eager in the viewer, where it's the first thing to show.
-const picture = (thumbnail, root, sizes, loading) => {
-  const prefix = (list) =>
-    list
-      .split(", ")
-      .map((entry) => root + entry)
-      .join(", ");
-  return `<source type="image/avif" srcset="${prefix(thumbnail.avif)}" sizes="${sizes}">
-    <source type="image/webp" srcset="${prefix(thumbnail.webp)}" sizes="${sizes}">
-    <img src="${root}${thumbnail.fallback}" width="${thumbnail.width}" height="${thumbnail.height}" alt="" loading="${loading}" decoding="async">`;
-};
+// A thumbnail's srcset, from a page `root` away from the site's top.
+const srcset = (list, root) =>
+  list
+    .split(", ")
+    .map((entry) => root + entry)
+    .join(", ");
+
+// The thumbnail's <picture>. `loading` is the <img>'s loading and priority attributes: lazy for
+// cards below the first row, fetchpriority="high" for the image most likely to be the Largest
+// Contentful Paint.
+const picture = (thumbnail, root, sizes, loading) =>
+  `<source type="image/avif" srcset="${srcset(thumbnail.avif, root)}" sizes="${sizes}">
+    <source type="image/webp" srcset="${srcset(thumbnail.webp, root)}" sizes="${sizes}">
+    <img src="${root}${thumbnail.fallback}" width="${thumbnail.width}" height="${thumbnail.height}" alt="" ${loading} decoding="async">`;
+
+// Cards that can be in the first row (four columns at most) load right away; the first one is
+// the likely Largest Contentful Paint. The rest load as they come near the screen.
+const cardLoading = (index) =>
+  index === 0 ? 'fetchpriority="high"' : index < 4 ? "" : 'loading="lazy"';
 
 // Opening a document morphs its card's page into the viewer's first page, and back (see the view
 // transition in style.css). Both carry the same view-transition-name, unique to the document.
@@ -145,26 +154,29 @@ const transitionName = (name) => `page-${name.replace(/[^A-Za-z0-9_-]/g, "-")}`;
 
 const cards = documents
   .map(
-    ({ file, name, title, thumbnail }) => `<li class="document-card">
+    ({ file, name, title, thumbnail }, index) => `<li><article class="document-card">
   <picture class="thumbnail" style="view-transition-name: ${transitionName(name)}">
-    ${picture(thumbnail, "", sizes, "lazy")}
+    ${picture(thumbnail, "", sizes, cardLoading(index))}
   </picture>
   <div class="bar">
     <h2 class="title-medium"><a class="open" href="viewer/${encodeURIComponent(file)}/">${escape(title)}</a></h2>
     <a class="icon-button" href="${encodeURIComponent(file)}" download="${escape(file)}" title="Herunterladen">${icons.download}<span class="visually-hidden">${escape(title)} herunterladen</span></a>
   </div>
-</li>`,
+</article></li>`,
   )
   .join("\n");
 
 await writeFile(
   join(out, "index.html"),
   `${head(values.title, "")}
+<!-- Coming back from a document, the page waits for the cards before it shows, so the view
+     transition has the card to shrink into. -->
+<link rel="expect" href="#documents" blocking="render">
 </head>
 <body class="overview">
 <header class="top-app-bar"><h1 class="headline">${escape(values.title)}</h1></header>
 <main>
-<ul class="documents">
+<ul class="documents" id="documents">
 ${cards}
 </ul>
 </main>
@@ -173,6 +185,9 @@ ${cards}
 `,
 );
 
+// A viewer's title: the document's, then the site's, unless the document's already names it.
+const pageTitle = (title) => (title.includes(values.title) ? title : `${title} – ${values.title}`);
+
 for (const { file, name, title, thumbnail } of documents) {
   const directory = join(out, "viewer", file);
   await mkdir(directory, { recursive: true });
@@ -180,8 +195,14 @@ for (const { file, name, title, thumbnail } of documents) {
   const pdf = `${root}${encodeURIComponent(file)}`;
   await writeFile(
     join(directory, "index.html"),
-    `${head(title, root)}
+    `${head(pageTitle(title), root)}
+<!-- The thumbnail the first page shows until PDF.js has drawn it: the view transition morphs the
+     card into it, and it's the page's Largest Contentful Paint. The page waits for the first page
+     to be parsed before it shows, so the transition has it to morph into. -->
+<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(thumbnail.avif, root)}" imagesizes="${viewerSizes}" fetchpriority="high">
+<link rel="expect" href="#first-page" blocking="render">
 <script type="module" src="${root}assets/viewer.js"></script>
+<link rel="modulepreload" href="${root}assets/pdf.min.mjs">
 </head>
 <body class="viewer">
 <header class="top-app-bar">
@@ -189,13 +210,13 @@ for (const { file, name, title, thumbnail } of documents) {
   <h1 class="headline">${escape(title)}</h1>
   <a class="icon-button" href="${pdf}" download="${escape(file)}" title="Herunterladen">${icons.download}<span class="visually-hidden">Herunterladen</span></a>
 </header>
-<main id="pages" data-pdf="${pdf}" data-assets="${root}assets/" aria-busy="true">
+<main id="pages" data-pdf="${pdf}" data-assets="${root}assets/">
   <noscript><p class="message">Die Vorschau braucht JavaScript. <a href="${pdf}">PDF öffnen</a></p></noscript>
-  <div class="page" style="view-transition-name: ${transitionName(name)}">
+  <div class="page" id="first-page" style="view-transition-name: ${transitionName(name)}">
     <picture class="preview">
-    ${picture(thumbnail, root, viewerSizes, "eager")}
+    ${picture(thumbnail, root, viewerSizes, 'fetchpriority="high"')}
     </picture>
-    <div class="progress" role="progressbar" aria-label="Dokument wird geladen"></div>
+    <progress aria-label="Dokument wird geladen"></progress>
   </div>
 </main>
 </body>

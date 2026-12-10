@@ -8,13 +8,15 @@ const assets = new URL(main.dataset.assets, location.href);
 const pdfUrl = new URL(main.dataset.pdf, location.href);
 const header = document.querySelector(".top-app-bar");
 
-// Material's on-scroll color for the app bar.
-const onScroll = () => header.toggleAttribute("data-scrolled", scrollY > 0);
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+// Material's on-scroll color for the app bar comes from a scroll-state container query in
+// style.css. Where that isn't supported, a scroll listener sets data-scrolled instead.
+if (!CSS.supports("container-type", "scroll-state")) {
+  const onScroll = () => header.toggleAttribute("data-scrolled", scrollY > 0);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
 
 function showError() {
-  main.removeAttribute("aria-busy");
   const message = document.createElement("p");
   message.className = "message";
   message.append("Das Dokument konnte nicht angezeigt werden. ");
@@ -51,7 +53,8 @@ try {
     const element =
       number === 1 && placeholder ? placeholder : document.createElement("div");
     element.className = "page";
-    element.setAttribute("role", "region");
+    // A group, not a region: a landmark per page would bury the page's real landmarks.
+    element.setAttribute("role", "group");
     element.setAttribute("aria-label", `Seite ${number} von ${pdf.numPages}`);
     element.style.setProperty("--page-ratio", `${firstSize.width} / ${firstSize.height}`);
     pages.push({ element, number, width: 0, task: null });
@@ -59,7 +62,6 @@ try {
   for (const { element } of pages) {
     if (!element.isConnected) main.append(element);
   }
-  main.removeAttribute("aria-busy");
 
   async function scrollToDestination(destination) {
     const explicit =
