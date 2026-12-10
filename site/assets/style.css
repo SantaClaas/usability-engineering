@@ -90,6 +90,8 @@
   }
   :root {
     accent-color: var(--primary);
+    /* No rubber-band bounce or pull-to-refresh at the ends of the page. */
+    overscroll-behavior: none;
     scrollbar-color: var(--outline) transparent;
   }
   a {
@@ -294,6 +296,23 @@
       inline-size: 100%;
       block-size: 100%;
     }
+    /* The first page shows the card's thumbnail, the upper third of the page, until PDF.js has
+       drawn it, with the progress indicator in the blank part below. */
+    & > .preview img {
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 210 / 99;
+      object-fit: cover;
+      object-position: top;
+    }
+    & > .progress {
+      position: absolute;
+      inset-block-start: 60%;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      margin: 0;
+      inline-size: min(20rem, 100% - 2rem);
+    }
   }
   /* The document's links, over the text layer. */
   .links {
@@ -411,6 +430,25 @@
     &.selecting .endOfContent {
       top: 0;
     }
+  }
+}
+
+/* Opening a document: its card's page grows into the viewer's first page while the rest of the
+   page fades, and shrinks back into its card on the way back. Both pages name it after the
+   document (view-transition-name, set by site/build.mjs). Browsers without cross-document view
+   transitions just navigate. With reduced motion, there's no transition. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  /* Material's emphasized easing, at the duration of a large element moving across the screen. */
+  ::view-transition-group(*) {
+    animation-duration: 400ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  /* The app bar stays in place; only its title and buttons change. */
+  .top-app-bar {
+    view-transition-name: app-bar;
   }
 }
 

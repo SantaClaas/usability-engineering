@@ -39,6 +39,8 @@ const fallbackWidth = 640;
 const visibleFraction = 1 / 3;
 // The card is at least 17rem and at most about 30rem wide, depending on the columns that fit.
 const sizes = "(width < 36rem) calc(100vw - 2rem), 30rem";
+// Until PDF.js has drawn it, the viewer's first page shows the same thumbnail, up to 60rem wide.
+const viewerSizes = "(width < 36rem) calc(100vw - 1rem), min(100vw - 2rem, 60rem)";
 
 const out = values.out;
 await rm(out, { recursive: true, force: true });
@@ -124,13 +126,28 @@ for (const path of positionals) {
   console.log(`${file}: ${title}`);
 }
 
+// The thumbnail's <picture>, from a page `root` away from the site's top. `loading` is lazy on the
+// overview and eager in the viewer, where it's the first thing to show.
+const picture = (thumbnail, root, sizes, loading) => {
+  const prefix = (list) =>
+    list
+      .split(", ")
+      .map((entry) => root + entry)
+      .join(", ");
+  return `<source type="image/avif" srcset="${prefix(thumbnail.avif)}" sizes="${sizes}">
+    <source type="image/webp" srcset="${prefix(thumbnail.webp)}" sizes="${sizes}">
+    <img src="${root}${thumbnail.fallback}" width="${thumbnail.width}" height="${thumbnail.height}" alt="" loading="${loading}" decoding="async">`;
+};
+
+// Opening a document morphs its card's page into the viewer's first page, and back (see the view
+// transition in style.css). Both carry the same view-transition-name, unique to the document.
+const transitionName = (name) => `page-${name.replace(/[^A-Za-z0-9_-]/g, "-")}`;
+
 const cards = documents
   .map(
-    ({ file, title, thumbnail }) => `<li class="document-card">
-  <picture class="thumbnail">
-    <source type="image/avif" srcset="${thumbnail.avif}" sizes="${sizes}">
-    <source type="image/webp" srcset="${thumbnail.webp}" sizes="${sizes}">
-    <img src="${thumbnail.fallback}" width="${thumbnail.width}" height="${thumbnail.height}" alt="" loading="lazy" decoding="async">
+    ({ file, name, title, thumbnail }) => `<li class="document-card">
+  <picture class="thumbnail" style="view-transition-name: ${transitionName(name)}">
+    ${picture(thumbnail, "", sizes, "lazy")}
   </picture>
   <div class="bar">
     <h2 class="title-medium"><a class="open" href="viewer/${encodeURIComponent(file)}/">${escape(title)}</a></h2>
@@ -156,7 +173,7 @@ ${cards}
 `,
 );
 
-for (const { file, title } of documents) {
+for (const { file, name, title, thumbnail } of documents) {
   const directory = join(out, "viewer", file);
   await mkdir(directory, { recursive: true });
   const root = "../../";
@@ -173,8 +190,13 @@ for (const { file, title } of documents) {
   <a class="icon-button" href="${pdf}" download="${escape(file)}" title="Herunterladen">${icons.download}<span class="visually-hidden">Herunterladen</span></a>
 </header>
 <main id="pages" data-pdf="${pdf}" data-assets="${root}assets/" aria-busy="true">
-  <div class="progress" role="progressbar" aria-label="Dokument wird geladen"></div>
   <noscript><p class="message">Die Vorschau braucht JavaScript. <a href="${pdf}">PDF öffnen</a></p></noscript>
+  <div class="page" style="view-transition-name: ${transitionName(name)}">
+    <picture class="preview">
+    ${picture(thumbnail, root, viewerSizes, "eager")}
+    </picture>
+    <div class="progress" role="progressbar" aria-label="Dokument wird geladen"></div>
+  </div>
 </main>
 </body>
 </html>
