@@ -36,3 +36,15 @@
     #link("mailto:" + a.email, a.email)
   ]),
 ))
+
+#emph[
+  - Sie haben eine Technik zur Reduktion von Cybersickness konzipiert und wollen nun Ihre Idee evaluieren.
+  - Nun sollen Sie sich ein Experiment überlegen, in dem Sie Ihre Technik empirisch untersuchen.
+    - Was ist Ihre aus der Forschungslücke  resultierende Forschungsfrage oder Hypothese?
+    - Was für ein Experiment würden Sie   durchführen, um die Forschungsfrage zu  beantworten? Between-subject oder  Within-subject oder Quasi-Experiment? Begründen  Sie Ihre Entscheidung
+    - Welche unabhängigen Variablen hat Ihr   Experiment?  Gibt es Level und wenn ja, welche?
+    - Welche abhängigen Variablen hat Ihr Experiment?
+    - Welche Messinstrumente würden Sie verwenden?
+    - Beschreiben Sie textuell und bebildert, wie Ihr Apparatur (bspw. 2 Varianten Ihres Prototyps) aussehen wird und präsentieren Sie anhand von Screenshots den aktuellen Stand Ihrer Implementierung.
+  - Diese Aufgabe ist bereits Teil des finalen Projekts. Er wird daher nicht als Übung bewertet. Im Seminar am 11.12. ist Ihr Experiment Design jedoch Voraussetzung für die Seminaraufgabe.
+]
