@@ -38,32 +38,28 @@
   ]),
 ))
 
-#emph[
-  - Sie haben eine Technik zur Reduktion von Cybersickness konzipiert und wollen nun Ihre Idee evaluieren.
-  - Nun sollen Sie sich ein Experiment überlegen, in dem Sie Ihre Technik empirisch untersuchen.
-    - Was ist Ihre aus der Forschungslücke  resultierende Forschungsfrage oder Hypothese?
-    - Was für ein Experiment würden Sie durchführen, um die Forschungsfrage zu  beantworten? Between-subject oder  Within-subject oder Quasi-Experiment? Begründen  Sie Ihre Entscheidung
-    - Welche unabhängigen Variablen hat Ihr   Experiment?  Gibt es Level und wenn ja, welche?
-    - Welche abhängigen Variablen hat Ihr Experiment?
-    - Welche Messinstrumente würden Sie verwenden?
-    - Beschreiben Sie textuell und bebildert, wie Ihr Apparatur (bspw. 2 Varianten Ihres Prototyps) aussehen wird und präsentieren Sie anhand von Screenshots den aktuellen Stand Ihrer Implementierung.
-  - Diese Aufgabe ist bereits Teil des finalen Projekts. Er wird daher nicht als Übung bewertet. Im Seminar am 11.12. ist Ihr Experiment Design jedoch Voraussetzung für die Seminaraufgabe.
-]
+// #emph[
+//   - Sie haben eine Technik zur Reduktion von Cybersickness konzipiert und wollen nun Ihre Idee evaluieren.
+//   - Nun sollen Sie sich ein Experiment überlegen, in dem Sie Ihre Technik empirisch untersuchen.
+//     - Was ist Ihre aus der Forschungslücke  resultierende Forschungsfrage oder Hypothese?
+//     - Was für ein Experiment würden Sie durchführen, um die Forschungsfrage zu  beantworten? Between-subject oder  Within-subject oder Quasi-Experiment? Begründen  Sie Ihre Entscheidung
+//     - Welche unabhängigen Variablen hat Ihr   Experiment?  Gibt es Level und wenn ja, welche?
+//     - Welche abhängigen Variablen hat Ihr Experiment?
+//     - Welche Messinstrumente würden Sie verwenden?
+//     - Beschreiben Sie textuell und bebildert, wie Ihr Apparatur (bspw. 2 Varianten Ihres Prototyps) aussehen wird und präsentieren Sie anhand von Screenshots den aktuellen Stand Ihrer Implementierung.
+//   - Diese Aufgabe ist bereits Teil des finalen Projekts. Er wird daher nicht als Übung bewertet. Im Seminar am 11.12. ist Ihr Experiment Design jedoch Voraussetzung für die Seminaraufgabe.
+// ]
 
 
-// sind vehicle motion cues ein restframe, dass einen in der echten Welt verankert?
-= Forschungsfrage
-Reduziert eine angepasste Version des reverse optical flow nach Vorbild der Vehicle Motion Cues die Cybersickness in VR.
-
-= Experiment
+// // sind vehicle motion cues ein restframe, dass einen in der echten Welt verankert?
+// Reduziert eine angepasste Version des reverse optical flow nach Vorbild der Vehicle Motion Cues die Cybersickness in VR.
 
 In unserem Experiment lassen wir Probanden soll erforscht werden ob eine angepasste Version des reverse optical flow nach Vorbild der Vehicle Motion cues die Cybersickness in Virtual Reality (VR) verringern kann.
 
 /*
-
-
 Unabhängige Variablen:
 - An/Aus der Minderungsmaßnahme
+- Kopfbewegung?
 
 Abhängige Variablen:
 - Stärke der Übelkeit/Cybersickness Empfindung
@@ -81,9 +77,7 @@ Um bei dem Within-subject Design eine Konfundierung des Lern- und Müdigkeitseff
 
 Zusätzlich wird das Experiment als True-Experiment durchgeführt, um möglichst alle Variablen kontrollieren zu können. Da es ein Exerpiment mit menschlichen Probanden ist, werden nicht alle Variablen wie u.a. Verhalten, Erfahrung, Alter, Geschlecht ausgeschlossen werden können. Daher ist es wichtig das durch das True-Experiment-Design weitere Nebeneffekte ausgeschlossen werden können, um bessere Erkenntnisse zu gewinnen.
 
-= Unabhängige Variablen
+Zur Erfassung der Cybersickness werden zwei Fragebögen angewandt. Während eines Durchlaufs wird alle 30 Sekunden die Fast Motion Scale (FMS) abgefragt um auf die Empfindung der Probanden reagieren zu können und ggf. bei Übelkeit das Experiment abbzubrechen und Probanden nicht zu schaden.
+Nach einem Durchlauf werden Probanden mit dem CyberSickness in Virtual Reality Fragebogen befragt um im Vergleich zu den Momentaufnahmen des FMS rückblickende Einschätzungen der Probanden zu bekommen. Diese sind für Cybersickness Experimente übliche Fragebögen was die Ergebnisse mit anderen Studien vergleichbar macht.
 
-= Abhängigen Variablen
-Die Abhängigen Variablen sind Empfindung von Cybersickness.
-= Messinstrumente
 
