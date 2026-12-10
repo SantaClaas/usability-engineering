@@ -41,9 +41,6 @@
     --corner-medium: 0.75rem;
     --corner-large: 1rem;
     --corner-full: 999rem;
-    --elevation-level-1: 0 1px 0.125rem rgb(0 0 0 / 0.3), 0 1px 0.1875rem 1px rgb(0 0 0 / 0.15);
-    --elevation-level-2:
-      0 1px 0.125rem rgb(0 0 0 / 0.3), 0 0.125rem 0.375rem 0.125rem rgb(0 0 0 / 0.15);
     --hover-opacity: 8%;
     --pressed-opacity: 10%;
 
@@ -74,6 +71,7 @@
       --outline: light-dark(#2b2c34, #f0effa);
       --outline-variant: light-dark(#484951, #c2c2cc);
       --surface-container-high: light-dark(#d5d3db, #3b3b41);
+      --surface-container-highest: light-dark(#c7c5cd, #46464c);
     }
   }
 }
@@ -187,7 +185,7 @@
     gap: 1rem;
   }
 
-  /* elevated card (androidx ElevatedCardTokens): 12dp corners, level 1, level 2 on hover. The
+  /* filled card (androidx FilledCardTokens): 12dp corners, no shadow. The
      whole card opens the document: the title's link covers it, and the download button sits above
      that link. */
   .document-card {
@@ -197,12 +195,7 @@
     grid-template-rows: auto 1fr;
     overflow: hidden;
     border-radius: var(--corner-medium);
-    background: var(--surface-container-low);
-    box-shadow: var(--elevation-level-1);
-    transition: box-shadow 150ms linear;
-    &:hover {
-      box-shadow: var(--elevation-level-2);
-    }
+    background: var(--surface-container-highest);
     /* state layer over the whole card */
     &::after {
       content: "";
@@ -283,7 +276,6 @@
     inline-size: 100%;
     max-inline-size: 60rem;
     background: #ffffff;
-    box-shadow: var(--elevation-level-1);
     /* Until the page is drawn, its box already has the page's proportions, so scrolling doesn't
        jump. */
     aspect-ratio: var(--page-ratio, 1 / 1.4142);
