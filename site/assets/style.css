@@ -311,19 +311,18 @@
       inline-size: 100%;
       block-size: 100%;
     }
-    /* The first page shows the card's thumbnail, the upper third of the page, until PDF.js has
-       drawn it, with the progress indicator just below it. */
+    /* The first page shows an image of the whole page until PDF.js has drawn it, with the
+       progress indicator across its top edge. */
     & > .preview img {
       inline-size: 100%;
       block-size: auto;
-      aspect-ratio: 210 / 99;
-      object-fit: cover;
-      object-position: top;
     }
     & > progress {
-      display: block;
-      margin: 3rem auto 0;
-      inline-size: min(20rem, 100% - 2rem);
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      border-radius: 0;
     }
   }
   /* The document's links, over the text layer. */
