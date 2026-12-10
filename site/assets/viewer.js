@@ -44,15 +44,21 @@ try {
 
   /** @type {{ element: HTMLElement, number: number, width: number, task: Promise<void> | null }[]} */
   const pages = [];
+  // The first page is already in the HTML, showing the thumbnail, so the view transition from the
+  // overview has it to morph into. It stays in place; the others follow it.
+  const placeholder = main.querySelector(".page");
   for (let number = 1; number <= pdf.numPages; number++) {
-    const element = document.createElement("div");
+    const element =
+      number === 1 && placeholder ? placeholder : document.createElement("div");
     element.className = "page";
     element.setAttribute("role", "region");
     element.setAttribute("aria-label", `Seite ${number} von ${pdf.numPages}`);
     element.style.setProperty("--page-ratio", `${firstSize.width} / ${firstSize.height}`);
     pages.push({ element, number, width: 0, task: null });
   }
-  main.replaceChildren(...pages.map(({ element }) => element));
+  for (const { element } of pages) {
+    if (!element.isConnected) main.append(element);
+  }
   main.removeAttribute("aria-busy");
 
   async function scrollToDestination(destination) {
