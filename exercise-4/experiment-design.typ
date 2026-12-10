@@ -42,7 +42,7 @@
   - Sie haben eine Technik zur Reduktion von Cybersickness konzipiert und wollen nun Ihre Idee evaluieren.
   - Nun sollen Sie sich ein Experiment überlegen, in dem Sie Ihre Technik empirisch untersuchen.
     - Was ist Ihre aus der Forschungslücke  resultierende Forschungsfrage oder Hypothese?
-    - Was für ein Experiment würden Sie   durchführen, um die Forschungsfrage zu  beantworten? Between-subject oder  Within-subject oder Quasi-Experiment? Begründen  Sie Ihre Entscheidung
+    - Was für ein Experiment würden Sie durchführen, um die Forschungsfrage zu  beantworten? Between-subject oder  Within-subject oder Quasi-Experiment? Begründen  Sie Ihre Entscheidung
     - Welche unabhängigen Variablen hat Ihr   Experiment?  Gibt es Level und wenn ja, welche?
     - Welche abhängigen Variablen hat Ihr Experiment?
     - Welche Messinstrumente würden Sie verwenden?
@@ -57,16 +57,33 @@ Reduziert eine angepasste Version des reverse optical flow nach Vorbild der Vehi
 
 = Experiment
 
-Das Experiment ist als ein Within-subject-Experiment gestaltet, sodass probanten jeweils die Version mit den Motion Cues als auch die Version ohne nutzen. Dies hat den Vorteil, dass die Größe der Probantengruppe geringer sein kann was im Anbetracht des kurzen Experimentzeitraums und Resourcen von Vorteil ist.
+In unserem Experiment lassen wir Probanden soll erforscht werden ob eine angepasste Version des reverse optical flow nach Vorbild der Vehicle Motion cues die Cybersickness in Virtual Reality (VR) verringern kann.
+
+/*
+
+
+Unabhängige Variablen:
+- An/Aus der Minderungsmaßnahme
+
+Abhängige Variablen:
+- Stärke der Übelkeit/Cybersickness Empfindung
+- Qualitatives Feedback
+*/
+
+Um dies herauszufinden wird Probanden ein VR-Headset aufgesetzt und sie durchfliegen in einer virtuellen Welt eine Szene. Der Flugpfad und Szene sind fest kontrollierte Variablen in jedem Versuchsdurchlauf für jeden Probanden. Dieser Durchflug wird einmal mit der untersuchten Minderungsmaßnahme und einmal ohne durchgeführt. Dabei ist die Empfindung der Cybersickness die abhängige Variable und ob die Minderungsmaßnahem der Cybersickness die unabhängige Variable.
+
+Nach jedem Durchlauf werden Probanden qualitativ nach ihrer Empfindung und Wahrnehumg befragt um etwaige Lücken im Forschungsdesign aufzudecken. Das Feedback
+
+Das Experiment ist als ein Within-subject-Experiment gestaltet, sodass Probanden jeweils die Version mit den Motion Cues als auch die Version ohne nutzen. Dies hat den Vorteil, dass die Größe der Probandengruppe geringer sein kann was im Anbetracht des kurzen Experimentzeitraums und Resourcen von Vorteil ist.
 
 // Dicke Wörter aber dazu sind Übungen ja da um sowas zu üben
-Um bei dem Within-subject Design eine Konfundierung des Lern- und Müdigkeitseffektes mit dem Effekt der Variable der Motion Cues zu verhindern, startet die erste Hälfte der Probanten mit den Motion Cues an und die andere Hälfte startet mit ihnen aus. Damit sollte sich der Effekt des Lernens und Müdigkeit ausbalancieren.
+Um bei dem Within-subject Design eine Konfundierung des Lern- und Müdigkeitseffektes mit dem Effekt der Variable der Motion Cues zu verhindern, startet die erste Hälfte der Probanden mit den Motion Cues an und die andere Hälfte startet mit ihnen aus. Damit sollte sich der Effekt des Lernens und Müdigkeit ausbalancieren.
 
-Zusätzlich wird das Experiment als True-Experiment durchgeführt, um möglichst alle Variablen kontrollieren zu können. Da es ein Exerpiment mit menschlichen Probanten ist, werden nicht alle Variablen wie u.a. Verhalten, Erfahrung, Alter, Geschlecht ausgeschlossen werden können
-// Ich glaub das ist eine logischer Fehlschluss (fallacy)
-weshalb es wichtig ist andere Variablen kontrollieren zu können.
+Zusätzlich wird das Experiment als True-Experiment durchgeführt, um möglichst alle Variablen kontrollieren zu können. Da es ein Exerpiment mit menschlichen Probanden ist, werden nicht alle Variablen wie u.a. Verhalten, Erfahrung, Alter, Geschlecht ausgeschlossen werden können. Daher ist es wichtig das durch das True-Experiment-Design weitere Nebeneffekte ausgeschlossen werden können, um bessere Erkenntnisse zu gewinnen.
 
 = Unabhängige Variablen
+
 = Abhängigen Variablen
+Die Abhängigen Variablen sind Empfindung von Cybersickness.
 = Messinstrumente
 
