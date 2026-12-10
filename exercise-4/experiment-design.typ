@@ -54,7 +54,7 @@
 // // sind vehicle motion cues ein restframe, dass einen in der echten Welt verankert?
 // Reduziert eine angepasste Version des reverse optical flow nach Vorbild der Vehicle Motion Cues die Cybersickness in VR.
 
-In unserem Experiment lassen wir Probanden soll erforscht werden ob eine angepasste Version des reverse optical flow nach Vorbild der Vehicle Motion cues die Cybersickness in Virtual Reality (VR) verringern kann.
+In unserem Experiment soll erforscht werden, ob eine angepasste Version des Reverse Optical Flow nach Vorbild der Vehicle Motion Cues die Cybersickness in Virtual Reality (VR) verringern kann.
 
 /*
 Unabhängige Variablen:
@@ -66,18 +66,23 @@ Abhängige Variablen:
 - Qualitatives Feedback
 */
 
-Um dies herauszufinden wird Probanden ein VR-Headset aufgesetzt und sie durchfliegen in einer virtuellen Welt eine Szene. Der Flugpfad und Szene sind fest kontrollierte Variablen in jedem Versuchsdurchlauf für jeden Probanden. Dieser Durchflug wird einmal mit der untersuchten Minderungsmaßnahme und einmal ohne durchgeführt. Dabei ist die Empfindung der Cybersickness die abhängige Variable und ob die Minderungsmaßnahem der Cybersickness die unabhängige Variable.
+Um dies herauszufinden, wird Probanden ein VR-Headset aufgesetzt, und sie durchfliegen in einer virtuellen Welt eine Szene. Der Flugpfad und die Szene sind fest kontrollierte Variablen in jedem Versuchsdurchlauf für jeden Probanden. Dieser Durchflug wird einmal mit der untersuchten Minderungsmaßnahme und einmal ohne sie durchgeführt. Dabei ist die Empfindung der Cybersickness die abhängige Variable und der Einsatz der Minderungsmaßnahme gegen Cybersickness die unabhängige Variable.
 
-Nach jedem Durchlauf werden Probanden qualitativ nach ihrer Empfindung und Wahrnehumg befragt um etwaige Lücken im Forschungsdesign aufzudecken. Das Feedback
+#figure(
+  image("ExperimentDesign-Dev-Preview.png", width: 100%),
+  caption: [Aktueller Stand der Implementierung: Durchflug durch die virtuelle Landschaft mit eingeblendeten Punkten als Motion Cues],
+) <prototyp>
 
-Das Experiment ist als ein Within-subject-Experiment gestaltet, sodass Probanden jeweils die Version mit den Motion Cues als auch die Version ohne nutzen. Dies hat den Vorteil, dass die Größe der Probandengruppe geringer sein kann was im Anbetracht des kurzen Experimentzeitraums und Resourcen von Vorteil ist.
+Nach jedem Durchlauf werden Probanden qualitativ nach ihrer Empfindung und Wahrnehmung befragt, um etwaige Lücken im Forschungsdesign aufzudecken. Das Feedback
+
+Das Experiment ist als Within-Subject-Experiment gestaltet, sodass Probanden sowohl die Version mit den Motion Cues als auch die Version ohne sie nutzen. Dies hat den Vorteil, dass die Probandengruppe kleiner sein kann, was in Anbetracht des kurzen Experimentzeitraums und der begrenzten Ressourcen von Vorteil ist.
 
 // Dicke Wörter aber dazu sind Übungen ja da um sowas zu üben
-Um bei dem Within-subject Design eine Konfundierung des Lern- und Müdigkeitseffektes mit dem Effekt der Variable der Motion Cues zu verhindern, startet die erste Hälfte der Probanden mit den Motion Cues an und die andere Hälfte startet mit ihnen aus. Damit sollte sich der Effekt des Lernens und Müdigkeit ausbalancieren.
+Um beim Within-Subject-Design eine Konfundierung des Lern- und Müdigkeitseffekts mit dem Effekt der Motion Cues zu verhindern, startet die erste Hälfte der Probanden mit eingeschalteten Motion Cues und die andere Hälfte mit ausgeschalteten. Damit sollten sich die Effekte von Lernen und Müdigkeit ausbalancieren.
 
-Zusätzlich wird das Experiment als True-Experiment durchgeführt, um möglichst alle Variablen kontrollieren zu können. Da es ein Exerpiment mit menschlichen Probanden ist, werden nicht alle Variablen wie u.a. Verhalten, Erfahrung, Alter, Geschlecht ausgeschlossen werden können. Daher ist es wichtig das durch das True-Experiment-Design weitere Nebeneffekte ausgeschlossen werden können, um bessere Erkenntnisse zu gewinnen.
+Zusätzlich wird das Experiment als True-Experiment durchgeführt, um möglichst alle Variablen kontrollieren zu können. Da es ein Experiment mit menschlichen Probanden ist, werden nicht alle Variablen, u. a. Verhalten, Erfahrung, Alter und Geschlecht, ausgeschlossen werden können. Daher ist es wichtig, dass durch das True-Experiment-Design weitere Nebeneffekte ausgeschlossen werden können, um bessere Erkenntnisse zu gewinnen.
 
-Zur Erfassung der Cybersickness werden zwei Fragebögen angewandt. Während eines Durchlaufs wird alle 30 Sekunden die Fast Motion Scale (FMS) abgefragt um auf die Empfindung der Probanden reagieren zu können und ggf. bei Übelkeit das Experiment abbzubrechen und Probanden nicht zu schaden.
-Nach einem Durchlauf werden Probanden mit dem CyberSickness in Virtual Reality Fragebogen befragt um im Vergleich zu den Momentaufnahmen des FMS rückblickende Einschätzungen der Probanden zu bekommen. Diese sind für Cybersickness Experimente übliche Fragebögen was die Ergebnisse mit anderen Studien vergleichbar macht.
+Zur Erfassung der Cybersickness werden zwei Fragebögen angewandt. Während eines Durchlaufs wird alle 30 Sekunden die Fast Motion Sickness Scale (FMS) abgefragt, um auf die Empfindung der Probanden reagieren zu können und ggf. bei Übelkeit das Experiment abzubrechen, damit Probanden nicht geschadet wird.
+Nach einem Durchlauf werden Probanden mit dem Cybersickness-in-Virtual-Reality-Fragebogen befragt, um im Vergleich zu den Momentaufnahmen der FMS rückblickende Einschätzungen der Probanden zu bekommen. Diese sind für Cybersickness-Experimente übliche Fragebögen, was die Ergebnisse mit anderen Studien vergleichbar macht.
 
 
