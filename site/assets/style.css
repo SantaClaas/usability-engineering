@@ -189,13 +189,21 @@
     margin-inline: auto;
     padding: 0.5rem 1rem 1.5rem;
   }
-  .documents > li {
-    display: grid;
-  }
+  /* Each card takes three rows of the list's grid: the page, the title and the file name. The
+     list item, the card, its bar and the heading pass those rows down as subgrids, so in every
+     visual row of cards the titles share one track and the file names the next, even when one
+     title wraps onto more lines than the others. Inside a card the rows have no gap of their own;
+     the list's gap only falls between the rows of cards. */
   .documents {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
     gap: 1rem;
+  }
+  .documents > li {
+    grid-row: span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
   }
 
   /* A document's card: 12dp corners and no shadow of its own. The first page sits on a backdrop
@@ -204,9 +212,10 @@
      the document: the title's link covers it, and the download button sits above that link. */
   .document-card {
     position: relative;
+    grid-row: span 3;
     display: grid;
-    /* The bar takes what's left when a longer title in the same row makes the card taller. */
-    grid-template-rows: auto 1fr;
+    grid-template-rows: subgrid;
+    row-gap: 0;
     overflow: hidden;
     border-radius: var(--corner-medium);
     background: color-mix(in srgb, var(--secondary-container) 45%, var(--surface-container-lowest));
@@ -253,18 +262,41 @@
         object-position: top;
       }
     }
+    /* The bar spans the title and file name rows: the heading on the left, the download button
+       on the right, centered over both. */
     & .bar {
-      background: var(--secondary-container);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-block-size: 3.5rem;
+      grid-row: span 2;
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0 0.5rem;
       padding-block: 0.5rem;
       padding-inline: 1rem 0.5rem;
+      background: var(--secondary-container);
     }
-    & :is(h2, hgroup) {
-      flex: 1;
-      min-inline-size: 0;
+    & hgroup {
+      grid-row: span 2;
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    /* A shorter title sits at the bottom of the title row, right above its file name. */
+    & hgroup h2 {
+      align-self: end;
+    }
+    & .file-name {
+      align-self: start;
+    }
+    /* A title without a file name under it (a PDF without a title shows its file name as the
+       title) is centered in the bar. */
+    & .bar > h2 {
+      grid-row: span 2;
+      align-self: center;
+    }
+    & .bar > .icon-button {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
     }
     /* The file name under the title, in Body Medium: smaller and lighter than the title, in the
        same color (a fainter one would fall under 4.5:1 on the bar). A long name without spaces
