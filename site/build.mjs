@@ -5,7 +5,8 @@
 //
 // Each PDF needs a PNG of its first page next to it, with the same name (build/a.png), as
 // `typst compile --format png --pages 1` makes it. The card's thumbnail is the upper third of that
-// page, in AVIF and WebP at several widths, with a PNG fallback.
+// page, and the viewer shows the whole page until PDF.js has drawn it, both in AVIF and WebP at
+// several widths, with a PNG fallback.
 // A document's title is the PDF's Title (Typst writes `#set document(title: ...)` into it), or
 // the file name when it has none.
 
@@ -35,16 +36,21 @@ if (positionals.length === 0) {
 // screens with twice the pixel density.
 const widths = [320, 480, 640, 960];
 const fallbackWidth = 640;
+// Preview widths: the viewer's pages are at most 60rem (960px) wide, so up to the PNG's own
+// width (1240px at 150ppi) on screens with more pixel density.
+const previewWidths = [480, 720, 960, 1240];
+const previewFallbackWidth = 960;
 // The part of the page the thumbnail shows, from the top.
 const visibleFraction = 1 / 3;
 // The card is at least 17rem and at most about 30rem wide, depending on the columns that fit.
 const sizes = "(width < 36rem) calc(100vw - 2rem), 30rem";
-// Until PDF.js has drawn it, the viewer's first page shows the same thumbnail, up to 60rem wide.
+// Until PDF.js has drawn it, the viewer's first page shows the preview, up to 60rem wide.
 const viewerSizes = "(width < 36rem) calc(100vw - 1rem), min(100vw - 2rem, 60rem)";
 
 const out = values.out;
 await rm(out, { recursive: true, force: true });
 await mkdir(join(out, "thumbnails"), { recursive: true });
+await mkdir(join(out, "previews"), { recursive: true });
 await mkdir(join(out, "assets"), { recursive: true });
 
 const escape = (text) =>
@@ -66,38 +72,52 @@ async function readTitle(path) {
   }
 }
 
-async function makeThumbnails(png, name) {
-  const page = sharp(png);
-  const { width, height } = await page.metadata();
-  const cropped = await page
-    .extract({ left: 0, top: 0, width, height: Math.round(height * visibleFraction) })
-    .toBuffer();
-  const ratio = visibleFraction * (height / width);
-  const usable = widths.filter((size) => size <= width);
+// Encodes an image as AVIF and WebP at each of `sizes` (pixel widths, up to the image's own
+// width), and as a PNG fallback at `fallbackWidth`, into `folder`.
+async function encode(image, folder, name, sizes, fallbackWidth) {
+  const { width, height } = await sharp(image).metadata();
   const files = { avif: [], webp: [] };
-  for (const size of usable) {
-    const resized = sharp(cropped).resize({ width: size });
-    const avif = `thumbnails/${name}-${size}.avif`;
-    const webp = `thumbnails/${name}-${size}.webp`;
-    await resized.clone().avif({ quality: 60, effort: 6 }).toFile(join(out, avif));
-    await resized.clone().webp({ quality: 80, effort: 6 }).toFile(join(out, webp));
+  const fallbackSize = Math.min(fallbackWidth, width);
+  const fallback = `${folder}/${name}-${fallbackSize}.png`;
+  const tasks = [
+    sharp(image)
+      .resize({ width: fallbackSize })
+      .png({ palette: true, quality: 90, effort: 10, compressionLevel: 9 })
+      .toFile(join(out, fallback)),
+  ];
+  for (const size of sizes.filter((size) => size <= width)) {
+    const resized = sharp(image).resize({ width: size });
+    const avif = `${folder}/${name}-${size}.avif`;
+    const webp = `${folder}/${name}-${size}.webp`;
+    // AVIF effort 3: about 9 times faster than 6 for files about 5% larger.
+    tasks.push(resized.clone().avif({ quality: 60, effort: 3 }).toFile(join(out, avif)));
+    tasks.push(resized.clone().webp({ quality: 80, effort: 6 }).toFile(join(out, webp)));
     files.avif.push(`${avif} ${size}w`);
     files.webp.push(`${webp} ${size}w`);
   }
-  const fallbackSize = Math.min(fallbackWidth, width);
-  const fallback = `thumbnails/${name}-${fallbackSize}.png`;
-  await sharp(cropped)
-    .resize({ width: fallbackSize })
-    .png({ palette: true, quality: 90, effort: 10, compressionLevel: 9 })
-    .toFile(join(out, fallback));
+  // sharp encodes on libuv's thread pool, so the files encode in parallel.
+  await Promise.all(tasks);
   return {
     avif: files.avif.join(", "),
     webp: files.webp.join(", "),
     fallback,
     width: fallbackSize,
-    height: Math.round(fallbackSize * ratio),
+    height: Math.round((fallbackSize * height) / width),
   };
 }
+
+// The card's thumbnail: the upper third of the first page.
+async function makeThumbnail(png, name) {
+  const { width, height } = await sharp(png).metadata();
+  const cropped = await sharp(png)
+    .extract({ left: 0, top: 0, width, height: Math.round(height * visibleFraction) })
+    .toBuffer();
+  return encode(cropped, "thumbnails", name, widths, fallbackWidth);
+}
+
+// The viewer's preview: the whole first page, shown until PDF.js has drawn it.
+const makePreview = (png, name) =>
+  encode(png, "previews", name, previewWidths, previewFallbackWidth);
 
 const icons = {
   download:
@@ -122,9 +142,11 @@ for (const path of positionals) {
   const file = basename(path);
   const name = file.replace(/\.pdf$/i, "");
   const title = (await readTitle(path)) ?? name;
-  const thumbnail = await makeThumbnails(join(dirname(path), `${name}.png`), name);
+  const png = join(dirname(path), `${name}.png`);
+  const thumbnail = await makeThumbnail(png, name);
+  const preview = await makePreview(png, name);
   await copyFile(path, join(out, file));
-  documents.push({ file, name, title, thumbnail });
+  documents.push({ file, name, title, thumbnail, preview });
   console.log(`${file}: ${title}`);
 }
 
@@ -188,7 +210,7 @@ ${cards}
 // A viewer's title: the document's, then the site's, unless the document's already names it.
 const pageTitle = (title) => (title.includes(values.title) ? title : `${title} – ${values.title}`);
 
-for (const { file, name, title, thumbnail } of documents) {
+for (const { file, name, title, preview } of documents) {
   const directory = join(out, "viewer", file);
   await mkdir(directory, { recursive: true });
   const root = "../../";
@@ -196,10 +218,10 @@ for (const { file, name, title, thumbnail } of documents) {
   await writeFile(
     join(directory, "index.html"),
     `${head(pageTitle(title), root)}
-<!-- The thumbnail the first page shows until PDF.js has drawn it: the view transition morphs the
-     card into it, and it's the page's Largest Contentful Paint. The page waits for the first page
-     to be parsed before it shows, so the transition has it to morph into. -->
-<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(thumbnail.avif, root)}" imagesizes="${viewerSizes}" fetchpriority="high">
+<!-- The image of the whole first page, shown until PDF.js has drawn it: the view transition
+     morphs the card into it, and it's the page's Largest Contentful Paint. The page waits for
+     the first page to be parsed before it shows, so the transition has it to morph into. -->
+<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(preview.avif, root)}" imagesizes="${viewerSizes}" fetchpriority="high">
 <link rel="expect" href="#first-page" blocking="render">
 <script type="module" src="${root}assets/viewer.js"></script>
 <link rel="modulepreload" href="${root}assets/pdf.min.mjs">
@@ -214,7 +236,7 @@ for (const { file, name, title, thumbnail } of documents) {
   <noscript><p class="message">Die Vorschau braucht JavaScript. <a href="${pdf}">PDF öffnen</a></p></noscript>
   <div class="page" id="first-page" style="view-transition-name: ${transitionName(name)}">
     <picture class="preview">
-    ${picture(thumbnail, root, viewerSizes, 'fetchpriority="high"')}
+    ${picture(preview, root, viewerSizes, 'fetchpriority="high"')}
     </picture>
     <progress aria-label="Dokument wird geladen"></progress>
   </div>
