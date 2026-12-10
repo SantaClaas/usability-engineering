@@ -174,6 +174,18 @@ const cardLoading = (index) =>
 // transition in style.css). Both carry the same view-transition-name, unique to the document.
 const transitionName = (name) => `page-${name.replace(/[^A-Za-z0-9_-]/g, "-")}`;
 
+// The card's heading: the title, linking to the viewer, with the file name as its subtitle. A
+// document without a title of its own already shows its file name as the title, so it gets no
+// subtitle.
+const cardHeading = (file, name, title) => {
+  const heading = `<h2 class="title-medium"><a class="open" href="viewer/${encodeURIComponent(file)}/">${escape(title)}</a></h2>`;
+  if (title === name) return heading;
+  return `<hgroup>
+      ${heading}
+      <p class="file-name body-medium">${escape(file)}</p>
+    </hgroup>`;
+};
+
 const cards = documents
   .map(
     ({ file, name, title, thumbnail }, index) => `<li><article class="document-card">
@@ -181,7 +193,7 @@ const cards = documents
     ${picture(thumbnail, "", sizes, cardLoading(index))}
   </picture>
   <div class="bar">
-    <h2 class="title-medium"><a class="open" href="viewer/${encodeURIComponent(file)}/">${escape(title)}</a></h2>
+    ${cardHeading(file, name, title)}
     <a class="icon-button" href="${encodeURIComponent(file)}" download="${escape(file)}" title="Herunterladen">${icons.download}<span class="visually-hidden">${escape(title)} herunterladen</span></a>
   </div>
 </article></li>`,

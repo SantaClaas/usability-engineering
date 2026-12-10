@@ -262,9 +262,15 @@
       padding-block: 0.5rem;
       padding-inline: 1rem 0.5rem;
     }
-    & h2 {
+    & :is(h2, hgroup) {
       flex: 1;
       min-inline-size: 0;
+    }
+    /* The file name under the title, in Body Medium: smaller and lighter than the title, in the
+       same color (a fainter one would fall under 4.5:1 on the bar). A long name without spaces
+       breaks anywhere rather than spilling out of the card. */
+    & .file-name {
+      overflow-wrap: anywhere;
     }
     & .open {
       color: inherit;
@@ -487,6 +493,12 @@
 }
 
 @layer utilities {
+  .body-medium {
+    font-size: 0.875rem;
+    line-height: calc(20 / 14);
+    font-weight: 400;
+    letter-spacing: 0.0125rem;
+  }
   .title-medium {
     font-size: 1rem;
     line-height: calc(24 / 16);
