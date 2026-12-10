@@ -92,6 +92,10 @@
     accent-color: var(--primary);
     /* No rubber-band bounce or pull-to-refresh at the ends of the page. */
     overscroll-behavior: none;
+    /* The window's scroll state, for the app bar's on-scroll color. */
+    container: page-scroll / scroll-state;
+    /* Focused elements and link targets stop below the sticky app bar, not under it. */
+    scroll-padding-block-start: 4.5rem;
     scrollbar-color: var(--outline) transparent;
   }
   a {
@@ -129,8 +133,12 @@
     &:has(> .icon-button:first-child) {
       padding-inline-start: 0.25rem;
     }
-    /* The page scrolled under the bar: Material's on-scroll container color. */
+    /* The page scrolled under the bar: Material's on-scroll container color. data-scrolled is
+       the viewer's fallback for browsers without scroll-state queries (see :root). */
     &[data-scrolled] {
+      background: var(--surface-container-high);
+    }
+    @container page-scroll scroll-state(scrollable: top) {
       background: var(--surface-container-high);
     }
     transition: background-color 150ms linear;
@@ -181,6 +189,9 @@
     margin-inline: auto;
     padding: 0.5rem 1rem 1.5rem;
   }
+  .documents > li {
+    display: grid;
+  }
   .documents {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
@@ -210,7 +221,9 @@
       pointer-events: none;
       transition: opacity 150ms linear;
     }
-    &:hover::after {
+    /* Hovering the card means hovering its link, which covers it. The download button has its
+       own state layer, so the card doesn't light up with it. */
+    &:has(.open:hover)::after {
       opacity: var(--hover-opacity);
     }
     &:has(.open:active)::after {
@@ -283,6 +296,8 @@
     }
   }
   .page {
+    /* Paper: light colors inside it in the dark theme too, for the progress indicator. */
+    color-scheme: light;
     position: relative;
     inline-size: 100%;
     max-inline-size: 60rem;
@@ -297,7 +312,7 @@
       block-size: 100%;
     }
     /* The first page shows the card's thumbnail, the upper third of the page, until PDF.js has
-       drawn it, with the progress indicator in the blank part below. */
+       drawn it, with the progress indicator just below it. */
     & > .preview img {
       inline-size: 100%;
       block-size: auto;
@@ -305,12 +320,9 @@
       object-fit: cover;
       object-position: top;
     }
-    & > .progress {
-      position: absolute;
-      inset-block-start: 60%;
-      inset-inline-start: 50%;
-      translate: -50% 0;
-      margin: 0;
+    & > progress {
+      display: block;
+      margin: 3rem auto 0;
       inline-size: min(20rem, 100% - 2rem);
     }
   }
@@ -336,36 +348,59 @@
     color: var(--on-surface-variant);
   }
 
-  /* linear progress indicator (indeterminate), shown while the document loads */
-  .progress {
-    position: relative;
+  /* linear progress indicator (indeterminate), shown while the document loads: a native
+     <progress> without a value, styled through its pseudo-elements (Modern Web Guidance,
+     "progress"). The fill is a segment that slides across the track; with reduced motion it
+     slides slower instead of stopping, since a stopped indeterminate fill has no width. */
+  progress {
+    appearance: none;
+    border: 0 solid;
+    overflow: clip;
+    container-type: inline-size;
     inline-size: min(20rem, 100%);
     block-size: 0.25rem;
-    margin-block: 4rem;
-    overflow: hidden;
     border-radius: var(--corner-full);
     background: var(--secondary-container);
-    &::before {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inline-size: 40%;
-      border-radius: inherit;
-      background: var(--primary);
-      animation: progress 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
+    --progress-indeterminate-duration: 1.6s;
     @media (prefers-reduced-motion: reduce) {
-      &::before {
-        animation-duration: 3.2s;
-      }
+      --progress-indeterminate-duration: 6s;
     }
   }
-  @keyframes progress {
+  progress:indeterminate {
+    --progress-animation: progress-indeterminate var(--progress-indeterminate-duration) infinite
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  progress:dir(rtl) {
+    --progress-animation: progress-indeterminate var(--progress-indeterminate-duration) infinite
+      cubic-bezier(0.4, 0, 0.2, 1) reverse;
+  }
+  progress::-webkit-progress-bar {
+    background: transparent;
+  }
+  /* WebKit and Blink. Kept apart from the Firefox rule: one unknown pseudo-element would drop
+     the whole rule. */
+  progress::-webkit-progress-value {
+    background: var(--primary);
+    border-radius: var(--corner-full);
+    animation: var(--progress-animation, none);
+  }
+  /* Firefox */
+  progress::-moz-progress-bar {
+    background: var(--primary);
+    border-radius: var(--corner-full);
+    animation: var(--progress-animation, none);
+  }
+  @keyframes progress-indeterminate {
+    from,
+    to {
+      inline-size: 40%;
+      margin-right: auto;
+    }
     from {
-      inset-inline-start: -40%;
+      translate: -100%;
     }
     to {
-      inset-inline-start: 100%;
+      translate: 100cqi;
     }
   }
 
