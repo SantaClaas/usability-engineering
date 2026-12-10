@@ -5,3 +5,6 @@
 
 # No IDE settings
 .idea/
+node_modules/
+build/
+dist/
