@@ -50,6 +50,8 @@
   - Diese Aufgabe ist bereits Teil des finalen Projekts. Er wird daher nicht als Übung bewertet. Im Seminar am 11.12. ist Ihr Experiment Design jedoch Voraussetzung für die Seminaraufgabe.
 ]
 
+
+// sind vehicle motion cues ein restframe, dass einen in der echten Welt verankert?
 = Forschungsfrage
 Reduziert eine angepasste Version des reverse optical flow nach Vorbild der Vehicle Motion Cues die Cybersickness in VR.
 
@@ -57,8 +59,12 @@ Reduziert eine angepasste Version des reverse optical flow nach Vorbild der Vehi
 
 Das Experiment ist als ein Within-subject-Experiment gestaltet, sodass probanten jeweils die Version mit den Motion Cues als auch die Version ohne nutzen. Dies hat den Vorteil, dass die Größe der Probantengruppe geringer sein kann was im Anbetracht des kurzen Experimentzeitraums und Resourcen von Vorteil ist.
 
+// Dicke Wörter aber dazu sind Übungen ja da um sowas zu üben
 Um bei dem Within-subject Design eine Konfundierung des Lern- und Müdigkeitseffektes mit dem Effekt der Variable der Motion Cues zu verhindern, startet die erste Hälfte der Probanten mit den Motion Cues an und die andere Hälfte startet mit ihnen aus. Damit sollte sich der Effekt des Lernens und Müdigkeit ausbalancieren.
 
+Zusätzlich wird das Experiment als True-Experiment durchgeführt, um möglichst alle Variablen kontrollieren zu können. Da es ein Exerpiment mit menschlichen Probanten ist, werden nicht alle Variablen wie u.a. Verhalten, Erfahrung, Alter, Geschlecht ausgeschlossen werden können
+// Ich glaub das ist eine logischer Fehlschluss (fallacy)
+weshalb es wichtig ist andere Variablen kontrollieren zu können.
 
 = Unabhängige Variablen
 = Abhängigen Variablen
