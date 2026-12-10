@@ -56,7 +56,6 @@
     --surface-container-low: light-dark(#f5f2fa, #1b1b21);
     --surface-container: light-dark(#efedf4, #1f1f25);
     --surface-container-high: light-dark(#e9e7ef, #292a2f);
-    --surface-container-highest: light-dark(#e3e1e9, #34343a);
     --outline: light-dark(#767680, #90909a);
     --outline-variant: light-dark(#c6c5d0, #45464f);
   }
@@ -71,7 +70,8 @@
       --outline: light-dark(#2b2c34, #f0effa);
       --outline-variant: light-dark(#484951, #c2c2cc);
       --surface-container-high: light-dark(#d5d3db, #3b3b41);
-      --surface-container-highest: light-dark(#c7c5cd, #46464c);
+      --secondary-container: light-dark(#45485c, #bfc1d9);
+      --on-secondary-container: light-dark(#ffffff, #070a1b);
     }
   }
 }
@@ -185,7 +185,8 @@
     gap: 1rem;
   }
 
-  /* filled card (androidx FilledCardTokens): 12dp corners, no shadow. The
+  /* card in secondary-container, with its text and icons in on-secondary-container: 12dp corners,
+     no shadow. The
      whole card opens the document: the title's link covers it, and the download button sits above
      that link. */
   .document-card {
@@ -195,13 +196,14 @@
     grid-template-rows: auto 1fr;
     overflow: hidden;
     border-radius: var(--corner-medium);
-    background: var(--surface-container-highest);
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
     /* state layer over the whole card */
     &::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: var(--on-surface);
+      background: currentColor;
       opacity: 0;
       pointer-events: none;
       transition: opacity 150ms linear;
@@ -220,7 +222,6 @@
     & .thumbnail {
       /* The page is paper: it stays white in the dark theme too. */
       background: #ffffff;
-      border-block-end: 1px solid var(--outline-variant);
       /* The upper third of an A4 page, whatever size the document's pages are, so all cards in a
          row line up. */
       & img {
@@ -256,6 +257,7 @@
     }
     & .icon-button {
       z-index: 2;
+      color: inherit;
     }
   }
 
