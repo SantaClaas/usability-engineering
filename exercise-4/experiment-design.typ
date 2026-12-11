@@ -83,7 +83,7 @@ Um beim Within-Subject-Design eine Konfundierung des Lern- und Müdigkeitseffekt
 Zusätzlich wird das Experiment als True-Experiment durchgeführt, um möglichst alle Variablen kontrollieren zu können. Da es ein Experiment mit menschlichen Probanden ist, werden nicht alle Variablen, u. a. Verhalten, Erfahrung, Alter und Geschlecht, ausgeschlossen werden können. Daher ist es wichtig, dass durch das True-Experiment-Design weitere Nebeneffekte ausgeschlossen werden können, um bessere Erkenntnisse zu gewinnen.
 
 Zur Erfassung der Cybersickness werden zwei Fragebögen angewandt. Während eines Durchlaufs wird alle 30 Sekunden die Fast Motion Sickness Scale (FMS) abgefragt, um auf die Empfindung der Probanden reagieren zu können und ggf. bei Übelkeit das Experiment abzubrechen, damit Probanden nicht geschadet wird.
-Nach einem Durchlauf werden Probanden mit dem Cybersickness-in-Virtual-Reality-Fragebogen befragt, um im Vergleich zu den Momentaufnahmen der FMS rückblickende Einschätzungen der Probanden zu bekommen. Diese sind für Cybersickness-Experimente übliche Fragebögen, was die Ergebnisse mit anderen Studien vergleichbar macht.
+Nach einem Durchlauf werden Probanden mit dem Cybersickness-in-Virtual-Reality-Fragebogen (CSQ-VR) befragt, um im Vergleich zu den Momentaufnahmen der FMS rückblickende Einschätzungen der Probanden zu bekommen. Diese sind für Cybersickness-Experimente übliche Fragebögen, was die Ergebnisse mit anderen Studien vergleichbar macht.
 
 
 /*
@@ -106,3 +106,28 @@ Reihenfolge der Conditions.
 
 10-15 Probanden brauchen wir
 */
+== Studienablauf
++ Proband wird über Ablauf informiereren
+  - CSQ-VR vor und nach jeder Condition befragt
+  - FMS Fragebogen alle 30s
+  - Abbrechen zu jeder Zeit ist möglich
+  - Über weiteren Ablauf aufklären (siehe folgend)
+  - Fragen ob sich Proband in der Lage fühlt das Experiment durchzuführen
+  - Fragen nach einschränkenden Erkrankungen etc.
++ Proband setzt sich hin
++ Übergabe des VR-Headsets, aufsetzen eventuell Hilfe anbieten und einstellen
++ Fragen ob alles sitzt und gestartet werden kann, fragen ob frei bewegbar ist
++ Starten des virtuellen Flugs mit der ersten Condition
++ Alle 30s FMS abfragen
++ Beendigung von der ersten Experiment-Condition
++ CSQ-VR Fragebogen
++ Mindestens 5 Minuten Pause
++ Proband setzt sich hin
++ Übergabe des VR-Headsets, aufsetzen eventuell Hilfe anbieten und einstellen
++ Fragen ob alles sitzt und gestartet werden kann, fragen ob frei bewegbar ist
++ Starten des virtuellen Flugs mit der zweiten Condition
++ Alle 30s FMS abfragen
++ Beendigung von der zweiten Experiment-Condition
++ CSQ-VR Fragebogen
++ Offene qualitative Befragung nach Erfahrung
++ Danken für Teilnahme
