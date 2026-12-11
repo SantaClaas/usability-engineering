@@ -73,7 +73,7 @@ Um dies herauszufinden, wird Probanden ein VR-Headset aufgesetzt, und sie durchf
   caption: [Aktueller Stand der Implementierung: Durchflug durch die virtuelle Landschaft mit eingeblendeten Punkten als Motion Cues],
 ) <prototyp>
 
-Nach jedem Durchlauf werden Probanden qualitativ nach ihrer Empfindung und Wahrnehmung befragt, um etwaige Lücken im Forschungsdesign aufzudecken. Das Feedback
+Nach jedem Durchlauf werden Probanden qualitativ nach ihrer Empfindung und Wahrnehmung befragt, um etwaige Lücken im Forschungsdesign aufzudecken.
 
 Das Experiment ist als Within-Subject-Experiment gestaltet, sodass Probanden sowohl die Version mit den Motion Cues als auch die Version ohne sie nutzen. Dies hat den Vorteil, dass die Probandengruppe kleiner sein kann, was in Anbetracht des kurzen Experimentzeitraums und der begrenzten Ressourcen von Vorteil ist.
 
