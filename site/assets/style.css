@@ -280,15 +280,17 @@
       grid-template-rows: subgrid;
       row-gap: 0;
     }
-    /* Every title starts at the top of the bar, and every file name at the top of its row, so a
-       shorter title leaves the space below it rather than above. A title without a file name
-       under it (a PDF without a title shows its file name as the title) takes the title row too. */
-    & h2,
+    /* A title shorter than the longest in its row is centered in the title row, and every file
+       name starts at the top of its row. A title without a file name under it (a PDF without a
+       title shows its file name as the title) is centered in the whole bar. */
+    & h2 {
+      align-self: center;
+    }
     & .file-name {
       align-self: start;
     }
     & .bar > h2 {
-      grid-row: 1;
+      grid-row: span 2;
     }
     & .bar > .icon-button {
       grid-column: 2;
