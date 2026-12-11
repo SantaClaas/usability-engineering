@@ -245,13 +245,15 @@
     }
     /* The page is paper: white in the dark theme too, with hard corners, 16dp from the card's top
        and sides (so its left edge lines up with the title), and a slight shadow as if it lifted
-       off the backdrop. The bar comes after it, so it covers the shadow's lower edge. */
+       off the backdrop. The page runs on under the bar: its view-transition-name paints it above
+       the bar, so the shadow is cut off at the page's lower edge, where the bar begins. */
     & .thumbnail {
       margin: 1rem 1rem 0;
       background: #ffffff;
       box-shadow:
         0 1px 0.125rem rgb(0 0 0 / 0.2),
         0 0.125rem 0.5rem rgb(0 0 0 / 0.12);
+      clip-path: inset(-1rem -1rem 0 -1rem);
       /* The upper third of an A4 page, whatever size the document's pages are, so all cards in a
          row line up. */
       & img {
