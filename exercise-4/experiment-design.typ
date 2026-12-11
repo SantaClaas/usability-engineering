@@ -86,3 +86,23 @@ Zur Erfassung der Cybersickness werden zwei Fragebögen angewandt. Während eine
 Nach einem Durchlauf werden Probanden mit dem Cybersickness-in-Virtual-Reality-Fragebogen befragt, um im Vergleich zu den Momentaufnahmen der FMS rückblickende Einschätzungen der Probanden zu bekommen. Diese sind für Cybersickness-Experimente übliche Fragebögen, was die Ergebnisse mit anderen Studien vergleichbar macht.
 
 
+/*
+Notizen Seminar Freitag 11. Dezember 2026
+
+Level hinzufügen
+2x2 level -> 4 condition
+Conditions -> Level
+Ablenkung einschränken ? Konzentration auf andere Aufgaben reduziert Cybnersickness
+Kein Kopf bewegen ist eher 3D Kino und keine VR.
+Vorher klarstellen, dass alle 30 sekunden gefragt wird.
+Sagen, dass das Experiment jederzeit abgebrochen werden kann.
+Nicht mehrere Tage testen aber mindestens 5 minuten Pause zwischen den Versuchen.
+Post und Pre befragung um den Unterschied zu messen.
+Vielleicht fragen wie müde, satt etc sich Probanden fühlen
+Setup beschreiben: Sitzen oder Stehen?
+Zu wenig Bewegung wird einem nicht schlecht.
+Kein floor oder Ceiling Effekt verursachen.
+Reihenfolge der Conditions.
+
+10-15 Probanden brauchen wir
+*/
