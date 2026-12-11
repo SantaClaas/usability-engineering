@@ -114,6 +114,7 @@ Reihenfolge der Conditions.
   - Über weiteren Ablauf aufklären (siehe folgend)
   - Fragen ob sich Proband in der Lage fühlt das Experiment durchzuführen
   - Fragen nach einschränkenden Erkrankungen etc.
+  - Information über freie Kopfbewegung
 + Proband setzt sich hin
 + Übergabe des VR-Headsets, aufsetzen eventuell Hilfe anbieten und einstellen
 + Fragen ob alles sitzt und gestartet werden kann, fragen ob frei bewegbar ist
